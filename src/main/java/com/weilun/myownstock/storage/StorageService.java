@@ -21,7 +21,6 @@ public class StorageService {
     public StorageRes createStorage(CreateStorageReq req) {
         StorageEntity storage = new StorageEntity();
         storage.setName(req.name());
-        storage.setCreatedAt(Instant.now());
         StorageEntity storageEntity = storageRepo.save(storage);
         return StorageRes.from(storageEntity);
     }

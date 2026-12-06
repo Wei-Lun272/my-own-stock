@@ -1,5 +1,7 @@
 package com.weilun.myownstock.auth;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -37,5 +39,21 @@ public class JwtService {
     // 回傳持續時間（幾秒後過期）
     public long getAccessTokenTtlSeconds(){
         return accessTokenTtl.toSeconds();
+    }
+
+    /**
+     * 驗證簽章和過期時間，成功就回傳使用者 id
+     * @param token Jwt access token
+     * @return 使用者Id
+     */
+    public Long parseUserId(String token) {
+        Claims payload = Jwts.parser().verifyWith(key)
+                .build()
+                // 驗證簽章、檢查過期時間，任一項失敗就噴錯
+                .parseSignedClaims(token)
+                .getPayload();
+        String subject = payload.getSubject();
+
+        return Long.parseLong(subject);
     }
 }

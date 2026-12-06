@@ -1,6 +1,8 @@
 package com.weilun.myownstock.auth;
 
 
+import com.weilun.myownstock.auth.dto.LoginReq;
+import com.weilun.myownstock.auth.dto.LoginRes;
 import com.weilun.myownstock.auth.dto.RegisterReq;
 import com.weilun.myownstock.auth.dto.RegisterRes;
 import jakarta.validation.Valid;
@@ -22,5 +24,10 @@ public class AuthController {
     @PostMapping("/register")
     public RegisterRes register(@Valid @RequestBody RegisterReq req) {
         return authService.register(req);
+    }
+
+    @PostMapping("/login")
+    public LoginRes login(@Valid @RequestBody LoginReq req) {
+        return authService.login(req);
     }
 }

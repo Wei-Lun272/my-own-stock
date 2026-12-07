@@ -19,6 +19,14 @@ public class HouseholdMemberEntity {
     @CreationTimestamp
     private Instant createdAt;
 
+    protected HouseholdMemberEntity() {
+    }
+
+    public HouseholdMemberEntity(HouseholdMemberId id, HouseholdRole role) {
+        this.id = id;
+        this.role = role;
+    }
+
     public HouseholdMemberId getId() {
         return id;
     }

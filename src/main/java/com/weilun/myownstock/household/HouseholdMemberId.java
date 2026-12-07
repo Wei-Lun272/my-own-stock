@@ -16,7 +16,7 @@ public class HouseholdMemberId implements Serializable {
     @Column(name = "user_id")
     private Long userId;
 
-    public HouseholdMemberId() {
+    protected HouseholdMemberId() {
     }
 
     public HouseholdMemberId(Long householdId, Long userId) {

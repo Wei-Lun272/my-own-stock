@@ -19,6 +19,13 @@ public class HouseholdEntity {
     @CreationTimestamp
     private Instant createdAt;
 
+    public HouseholdEntity() {
+    }
+
+    public HouseholdEntity(String name) {
+        this.name = name;
+    }
+
     public Long getId() {
         return id;
     }

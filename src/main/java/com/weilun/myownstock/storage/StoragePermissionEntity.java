@@ -19,20 +19,20 @@ public class StoragePermissionEntity {
     @CreationTimestamp
     private Instant createdAt;
 
+    protected StoragePermissionEntity() {
+    }
+
+    public StoragePermissionEntity(StoragePermissionId id, PermissionLevel level) {
+        this.id = id;
+        this.level = level;
+    }
+
     public StoragePermissionId getId() {
         return id;
     }
 
-    public void setId(StoragePermissionId id) {
-        this.id = id;
-    }
-
     public PermissionLevel getLevel() {
         return level;
-    }
-
-    public void setLevel(PermissionLevel level) {
-        this.level = level;
     }
 
     public Instant getCreatedAt() {

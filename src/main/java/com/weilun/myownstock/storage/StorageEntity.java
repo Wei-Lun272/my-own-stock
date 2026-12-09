@@ -36,6 +36,14 @@ public class StorageEntity {
     protected StorageEntity() {
     }
 
+    public StorageEntity(String name, HouseholdEntity household, String location, Boolean shared, Long createdBy) {
+        this.name = name;
+        this.household = household;
+        this.location = location;
+        this.shared = shared;
+        this.createdBy = createdBy;
+    }
+
     public Long getId() {
         return id;
     }
@@ -44,43 +52,23 @@ public class StorageEntity {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
     public HouseholdEntity getHousehold() {
         return household;
-    }
-
-    public void setHousehold(HouseholdEntity household) {
-        this.household = household;
     }
 
     public String getLocation() {
         return location;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
     public Boolean getShared() {
         return shared;
-    }
-
-    public void setShared(Boolean shared) {
-        this.shared = shared;
     }
 
     public Long getCreatedBy() {
         return createdBy;
     }
 
-    public void setCreatedBy(Long createdBy) {
-        this.createdBy = createdBy;
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }

@@ -38,7 +38,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     context.setAuthentication(authenticated);
                     SecurityContextHolder.setContext(context);
                 } catch (ExpiredJwtException e) {
-                    // 過期
+                    // 過期，不擋只記原因，要擋在AuthorizationFilter處理
+                    request.setAttribute("auth_error", "token_expired");
                 } catch (JwtException | IllegalArgumentException e) {
                     // 簽章錯誤等
                 }

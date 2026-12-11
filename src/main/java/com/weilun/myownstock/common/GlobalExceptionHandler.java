@@ -2,6 +2,7 @@ package com.weilun.myownstock.common;
 
 
 import com.weilun.myownstock.auth.InvalidCredentialsException;
+import com.weilun.myownstock.auth.InvalidRefreshTokenException;
 import com.weilun.myownstock.auth.UsernameAlreadyExistsException;
 import com.weilun.myownstock.common.dto.ErrorRes;
 import com.weilun.myownstock.household.HouseholdNotFoundException;
@@ -27,7 +28,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorRes> handleInvalidCredentials(InvalidCredentialsException e) {
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
-                .body(new ErrorRes("Invalid_credentials", e.getMessage()));
+                .body(new ErrorRes("invalid_credentials", e.getMessage()));
     }
 
     // 處理沒有儲藏區/權限例外
@@ -35,7 +36,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorRes> handleStorageNotFound(StorageNotFoundException e) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
-                .body(new ErrorRes("Storage_not_found", e.getMessage()));
+                .body(new ErrorRes("storage_not_found", e.getMessage()));
     }
 
     // 處理沒有居住地/權限例外
@@ -43,6 +44,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorRes> handleHouseholdNotFound(HouseholdNotFoundException e) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
-                .body(new ErrorRes("Household_not_found", e.getMessage()));
+                .body(new ErrorRes("household_not_found", e.getMessage()));
+    }
+
+    // 處理 refresh token 過期與撤銷
+    @ExceptionHandler(InvalidRefreshTokenException.class)
+    public ResponseEntity<ErrorRes> handleInvalidRefreshToken(InvalidRefreshTokenException e) {
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(new ErrorRes("invalid_refresh_token", e.getMessage()));
     }
 }

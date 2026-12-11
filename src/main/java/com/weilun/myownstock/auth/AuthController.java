@@ -1,15 +1,10 @@
 package com.weilun.myownstock.auth;
 
 
-import com.weilun.myownstock.auth.dto.LoginReq;
-import com.weilun.myownstock.auth.dto.LoginRes;
-import com.weilun.myownstock.auth.dto.RegisterReq;
-import com.weilun.myownstock.auth.dto.RegisterRes;
+import com.weilun.myownstock.auth.dto.*;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -29,5 +24,16 @@ public class AuthController {
     @PostMapping("/login")
     public LoginRes login(@Valid @RequestBody LoginReq req) {
         return authService.login(req);
+    }
+
+    @PostMapping("/refresh")
+    public LoginRes refresh(@Valid @RequestBody RefreshReq req) {
+        return authService.refresh(req.refreshToken());
+    }
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PostMapping("/logout")
+    public void logout(@Valid @RequestBody RefreshReq req) {
+        authService.logout(req.refreshToken());
     }
 }

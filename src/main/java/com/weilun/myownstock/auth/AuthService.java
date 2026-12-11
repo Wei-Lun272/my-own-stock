@@ -1,11 +1,9 @@
 package com.weilun.myownstock.auth;
 
-import com.weilun.myownstock.auth.dto.LoginReq;
-import com.weilun.myownstock.auth.dto.LoginRes;
-import com.weilun.myownstock.auth.dto.RegisterReq;
-import com.weilun.myownstock.auth.dto.RegisterRes;
+import com.weilun.myownstock.auth.dto.*;
 import com.weilun.myownstock.user.AppUserEntity;
 import com.weilun.myownstock.user.AppUserRepo;
+import org.jspecify.annotations.NonNull;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -16,12 +14,15 @@ public class AuthService {
 
     private final JwtService jwtService;
 
+    private final RefreshTokenService refreshTokenService;
+
     private final AppUserRepo appUserRepo;
 
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(JwtService jwtService, AppUserRepo appUserRepo, PasswordEncoder passwordEncoder) {
+    public AuthService(JwtService jwtService, RefreshTokenService refreshTokenService, AppUserRepo appUserRepo, PasswordEncoder passwordEncoder) {
         this.jwtService = jwtService;
+        this.refreshTokenService = refreshTokenService;
         this.appUserRepo = appUserRepo;
         this.passwordEncoder = passwordEncoder;
     }
@@ -49,8 +50,27 @@ public class AuthService {
         if (!passwordEncoder.matches(req.password(), appUser.getPasswordHash()))
             throw new InvalidCredentialsException();
 
-        String accessToken = jwtService.generateAccessToken(appUser.getId());
+        return getLoginRes(appUser.getId(), refreshTokenService.issue(appUser.getId()));
+    }
+
+    /** 更新 ＪＷＴ
+     * 不加 @Transactional：外層有交易時，rotate 會加入外層交易。
+     * RefreshTokenReuseException 傳到外層時，外層沒有設定 noRollbackFor，會整個回滾，「撤銷全部」也會被回滾。
+     * @param refreshToken
+     * @return
+     */
+    public LoginRes refresh(String refreshToken) {
+        RotatedToken rotate = refreshTokenService.rotate(refreshToken);
+        return getLoginRes(rotate.userId(), rotate.refreshToken());
+    }
+
+    public void logout(String refreshToken) {
+        refreshTokenService.revoke(refreshToken);
+    }
+
+    private @NonNull LoginRes getLoginRes(Long userId, String refreshToken) {
+        String accessToken = jwtService.generateAccessToken(userId);
         long accessTokenTtlSeconds = jwtService.getAccessTokenTtlSeconds();
-        return new LoginRes(accessToken, "Bearer", accessTokenTtlSeconds);
+        return new LoginRes(accessToken, "Bearer", accessTokenTtlSeconds, refreshToken);
     }
 }

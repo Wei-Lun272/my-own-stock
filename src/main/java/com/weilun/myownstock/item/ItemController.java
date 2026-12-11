@@ -5,6 +5,7 @@ import com.weilun.myownstock.item.dto.CreateItemReq;
 import com.weilun.myownstock.item.dto.ItemRes;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,8 +21,10 @@ public class ItemController {
     @PostMapping
     @LogExecutionTime
     @ResponseStatus(HttpStatus.CREATED)
-    public ItemRes createStorage(@Valid @RequestBody CreateItemReq req) {
-        return itemService.createItem(req);
+    public ItemRes createStorage(
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody CreateItemReq req) {
+        return itemService.createItem(userId, req);
     }
 
 }

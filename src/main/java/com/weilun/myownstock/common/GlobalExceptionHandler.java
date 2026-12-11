@@ -6,6 +6,7 @@ import com.weilun.myownstock.auth.InvalidRefreshTokenException;
 import com.weilun.myownstock.auth.UsernameAlreadyExistsException;
 import com.weilun.myownstock.common.dto.ErrorRes;
 import com.weilun.myownstock.household.HouseholdNotFoundException;
+import com.weilun.myownstock.storage.CategoryNotFoundException;
 import com.weilun.myownstock.storage.StorageNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,5 +54,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(new ErrorRes("invalid_refresh_token", e.getMessage()));
+    }
+
+    // 處理沒有分類例外
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<ErrorRes> handleCategoryNotFound(CategoryNotFoundException e) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorRes("category_not_found", e.getMessage()));
     }
 }

@@ -1,4 +1,4 @@
-package com.weilun.myownstock.storage;
+package com.weilun.myownstock.item;
 
 public class CategoryNotFoundException extends RuntimeException {
     public CategoryNotFoundException() {

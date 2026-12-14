@@ -1,5 +1,6 @@
-package com.weilun.myownstock.household;
+package com.weilun.myownstock.household.dto;
 
+import com.weilun.myownstock.household.HouseholdEntity;
 import com.weilun.myownstock.storage.StorageEntity;
 import com.weilun.myownstock.storage.dto.StorageRes;
 

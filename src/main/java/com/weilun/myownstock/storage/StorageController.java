@@ -1,7 +1,7 @@
 package com.weilun.myownstock.storage;
 
 import com.weilun.myownstock.common.logging.LogExecutionTime;
-import com.weilun.myownstock.household.HouseholdStoragesRes;
+import com.weilun.myownstock.household.dto.HouseholdStoragesRes;
 import com.weilun.myownstock.storage.dto.CreateStorageReq;
 import com.weilun.myownstock.storage.dto.StorageRes;
 import jakarta.validation.Valid;

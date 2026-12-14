@@ -6,7 +6,7 @@ import com.weilun.myownstock.auth.InvalidRefreshTokenException;
 import com.weilun.myownstock.auth.UsernameAlreadyExistsException;
 import com.weilun.myownstock.common.dto.ErrorRes;
 import com.weilun.myownstock.household.HouseholdNotFoundException;
-import com.weilun.myownstock.storage.CategoryNotFoundException;
+import com.weilun.myownstock.item.CategoryNotFoundException;
 import com.weilun.myownstock.storage.StorageNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -2,7 +2,6 @@ package com.weilun.myownstock.item;
 
 import com.weilun.myownstock.item.dto.CreateItemReq;
 import com.weilun.myownstock.item.dto.ItemRes;
-import com.weilun.myownstock.storage.CategoryNotFoundException;
 import com.weilun.myownstock.storage.StorageEntity;
 import com.weilun.myownstock.storage.StorageNotFoundException;
 import com.weilun.myownstock.storage.StorageRepo;

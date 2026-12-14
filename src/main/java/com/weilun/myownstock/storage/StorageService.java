@@ -1,6 +1,7 @@
 package com.weilun.myownstock.storage;
 
 import com.weilun.myownstock.household.*;
+import com.weilun.myownstock.household.dto.HouseholdStoragesRes;
 import com.weilun.myownstock.storage.dto.CreateStorageReq;
 import com.weilun.myownstock.storage.dto.StorageRes;
 import org.springframework.stereotype.Service;
